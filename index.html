@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    overflow-x: hidden;
+
+    /* Your Roblox background */
+    background:
+        linear-gradient(rgba(25, 0, 45, 0.48),
+                        rgba(25, 0, 45, 0.65)),
+        url("duopic.jpg");
+
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating hearts */
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: rgba(230, 180, 255, 0.65);
+    animation: floatUp 9s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Opening screen */
+.opening {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+    transition: 0.8s ease;
+}
+
+.opening h2 {
+    font-size: 25px;
+    margin-bottom: 35px;
+    color: #f3d9ff;
+    text-shadow: 0 2px 10px #26003c;
+}
+
+.heart-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 110px;
+    filter: drop-shadow(0 0 20px #d000ff);
+    animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.opening p {
+    margin-top: 30px;
+    color: white;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 8px #26003c;
+}
+
+/* Letter container */
+.letter-container {
+    position: relative;
+    z-index: 2;
+    display: none;
+    width: 90%;
+    max-width: 650px;
+    padding: 40px;
+    margin: 30px auto;
+
+    background: rgba(35, 0, 55, 0.78);
+    border: 1px solid rgba(230, 190, 255, 0.6);
+    border-radius: 20px;
+
+    box-shadow: 0 0 40px rgba(191, 0, 255, 0.4);
+    backdrop-filter: blur(12px);
+}
+
+.letter-container.show {
+    display: block;
+    animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-container h1 {
+    text-align: center;
+    color: #e8b8ff;
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.date {
+    text-align: right;
+    color: #d8b5ef;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.letter-content {
+    line-height: 1.9;
+    font-size: 16px;
+    color: #fff1ff;
+    text-align: justify;
+    white-space: pre-line;
+}
+
+.signature {
+    margin-top: 30px;
+    color: #e8b8ff;
+    font-size: 20px;
+    text-align: right;
+    font-style: italic;
+}
+
+.music-control {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.music-control button {
+    background: #8e24aa;
+    border: 1px solid #d8a1ff;
+    padding: 12px 25px;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.music-control button:hover {
+    background: #ba68c8;
+}
+
+/* Mobile responsiveness */
+@media(max-width: 600px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .letter-container {
+        padding: 25px;
+        margin: 20px auto;
+    }
+
+    .letter-container h1 {
+        font-size: 25px;
+    }
+
+    .letter-content {
+        font-size: 15px;
+    }
+
+    .heart-button {
+        font-size: 90px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<!-- Opening screen -->
+<div class="opening" id="opening">
+    <h2>I have something for you...</h2>
+
+    <button class="heart-button" onclick="openLetter()">
+        💜
+    </button>
+
+    <p>CLICK THE HEART</p>
+</div>
+
+<!-- Love letter -->
+<div class="letter-container" id="letter">
+
+    <h1>To Special Dragon💜</h1>
+
+    <div class="date">A little reminder from BUTTERCUP</div>
+
+    <div class="letter-content">
+Hello Aracakes,
+
+I know this week has been tiring, and you've probably been through a lot with work. I just want to remind you that you're doing great every day.
+
+I may not be good at giving advice, but I'm always here to remind you that you don't always have to be strong or get everything done perfectly. It's okay to slow down sometimes.
+
+I hope you know that I'm always proud of you, and no matter how stressful your days get, I hope you never forget to take care of yourself.
+
+Keep going, cutiepie (ayaw mo ng pretty, ih). You deserve all the rest and happiness after all the hard work you've put in this week.
+
+And whenever things get a little too heavy, I hope this little letter reminds you that someone is always cheering for you.💜
+    </div>
+
+    <div class="signature">
+        Buttercup💜
+    </div>
+
+    <div class="music-control">
+        <button onclick="toggleMusic()" id="musicButton">
+            ⏸ Pause Music
+        </button>
+    </div>
+
+</div>
+
+<!-- Background music -->
+<audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function openLetter() {
+
+    const opening = document.getElementById("opening");
+    const letter = document.getElementById("letter");
+    const music = document.getElementById("backgroundMusic");
+
+    opening.style.opacity = "0";
+    opening.style.transform = "scale(0.8)";
+
+    setTimeout(() => {
+        opening.style.display = "none";
+        letter.classList.add("show");
+    }, 700);
+
+    music.volume = 0.5;
+
+    music.play().catch(error => {
+        console.log("Music playback failed:", error);
+    });
+}
+
+function toggleMusic() {
+
+    const music = document.getElementById("backgroundMusic");
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+        music.play();
+        button.innerHTML = "⏸ Pause Music";
+    } else {
+        music.pause();
+        button.innerHTML = "▶ Play Music";
+    }
+}
+
+// Floating purple hearts
+const heartContainer = document.getElementById("hearts");
+
+for (let i = 0; i < 20; i++) {
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("floating-heart");
+    heart.innerHTML = "💜";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 8) + "s";
+    heart.style.animationDelay = Math.random() * 8 + "s";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+
+    heartContainer.appendChild(heart);
+}
+
+</script>
+
+</body>
+</html>
